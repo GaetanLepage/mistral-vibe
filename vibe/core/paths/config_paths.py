@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Literal
 
-from vibe.core.paths.global_paths import VIBE_HOME, GlobalPath
+from vibe.core.paths.global_paths import GLOBAL_CONFIG_DIR, GlobalPath
 from vibe.core.trusted_folders import trusted_folders_manager
 
 _config_paths_locked: bool = True
@@ -21,14 +21,14 @@ def _resolve_config_path(basename: str, type: Literal["file", "dir"]) -> Path:
     cwd = Path.cwd()
     is_folder_trusted = trusted_folders_manager.is_trusted(cwd)
     if not is_folder_trusted:
-        return VIBE_HOME.path / basename
+        return GLOBAL_CONFIG_DIR.path / basename
     if type == "file":
         if (candidate := cwd / ".vibe" / basename).is_file():
             return candidate
     elif type == "dir":
         if (candidate := cwd / ".vibe" / basename).is_dir():
             return candidate
-    return VIBE_HOME.path / basename
+    return GLOBAL_CONFIG_DIR.path / basename
 
 
 def resolve_local_tools_dir(dir: Path) -> Path | None:

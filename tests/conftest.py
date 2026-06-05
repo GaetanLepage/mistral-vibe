@@ -65,6 +65,8 @@ def config_dir(
     config_file.write_text(tomli_w.dumps(get_base_config()), encoding="utf-8")
 
     monkeypatch.setattr(global_paths, "_DEFAULT_VIBE_HOME", config_dir)
+    monkeypatch.setattr(global_paths, "_get_xdg_config_dir", lambda: config_dir)
+    monkeypatch.setattr(global_paths, "_using_legacy_config", False)
     return config_dir
 
 

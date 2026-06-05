@@ -8,6 +8,7 @@ import sys
 from vibe import __version__
 from vibe.core.config import VibeConfig
 from vibe.core.paths.config_paths import CONFIG_FILE, HISTORY_FILE, unlock_config_paths
+from vibe.core.paths.global_paths import get_legacy_config_warning
 from vibe.core.utils import logger
 
 # Configure line buffering for subprocess communication
@@ -65,6 +66,9 @@ def handle_debug_mode() -> None:
 def main() -> None:
     handle_debug_mode()
     unlock_config_paths()
+
+    if warning := get_legacy_config_warning():
+        logger.warning(warning)
 
     from vibe.acp.acp_agent_loop import run_acp_server
     from vibe.setup.onboarding import run_onboarding

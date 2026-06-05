@@ -10,6 +10,7 @@ from rich import print as rprint
 from vibe import __version__
 from vibe.core.agents.models import BuiltinAgentName
 from vibe.core.paths.config_paths import unlock_config_paths
+from vibe.core.paths.global_paths import get_legacy_config_warning
 from vibe.core.trusted_folders import has_trustable_content, trusted_folders_manager
 from vibe.setup.trusted_folders.trust_folder_dialog import (
     TrustDialogQuitException,
@@ -153,6 +154,9 @@ def main() -> None:
     if is_interactive:
         check_and_resolve_trusted_folder()
     unlock_config_paths()
+
+    if warning := get_legacy_config_warning():
+        rprint(f"[yellow]{warning}[/]")
 
     from vibe.cli.cli import run_cli
 
